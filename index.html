@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f6d9e6">
+<title>A&amp;R Escapades</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👀</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@600;700&display=swap">
+<style>
+  :root { --blush: #f6d9e6; --plum: #5b1e49; --marigold: #ffc857; --notch: 10px; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; min-height: 100svh;
+    display: grid; place-items: center; padding: 32px 18px;
+    background: var(--blush); color: var(--plum);
+    font-family: Lexend, system-ui, sans-serif;
+  }
+  main { width: 100%; max-width: 480px; }
+  h1 { margin: 0 0 28px; font-size: clamp(2.6rem, 12vw, 4rem); font-weight: 700; line-height: 1; letter-spacing: -0.035em; }
+  ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+  a {
+    display: flex; min-height: 84px; border-radius: 18px; color: #fff;
+    font-size: 1.25rem; font-weight: 600; line-height: 1.2; text-decoration: none; transition: transform .15s;
+  }
+  .name, .stub { display: flex; align-items: center; }
+  .name {
+    flex: 1; padding: 16px 22px; border-radius: 16px 0 0 16px; background: var(--plum);
+    --m: radial-gradient(circle at 100% 0, #0000 var(--notch), #000 calc(var(--notch) + .5px)) top / 100% 51% no-repeat,
+         radial-gradient(circle at 100% 100%, #0000 var(--notch), #000 calc(var(--notch) + .5px)) bottom / 100% 51% no-repeat;
+    -webkit-mask: var(--m); mask: var(--m);
+  }
+  .stub {
+    justify-content: center; width: 88px; border-left: 3px dashed var(--plum);
+    border-radius: 0 16px 16px 0; background: var(--marigold); font-size: 2rem;
+    --m: radial-gradient(circle at 0 0, #0000 var(--notch), #000 calc(var(--notch) + .5px)) top / 100% 51% no-repeat,
+         radial-gradient(circle at 0 100%, #0000 var(--notch), #000 calc(var(--notch) + .5px)) bottom / 100% 51% no-repeat;
+    -webkit-mask: var(--m); mask: var(--m);
+  }
+  a:hover .stub { background: #ffd57e; }
+  a:active { transform: scale(.98); }
+  a:focus-visible { outline: 3px solid var(--plum); outline-offset: 4px; }
+  @media (prefers-reduced-motion: reduce) { a { transition: none; } }
+  form { border-radius: 18px; padding: 24px; background: var(--plum); color: #fff; }
+  label { display: block; margin-bottom: 10px; font-weight: 600; }
+  input {
+    width: 100%; height: 56px; padding: 0 16px; border: 0; border-radius: 8px;
+    background: #fff; color: #392a39; font: 600 1.05rem Lexend, system-ui, sans-serif;
+  }
+  input:focus-visible { outline: 3px solid var(--marigold); outline-offset: 3px; }
+  button {
+    width: 100%; min-height: 56px; margin-top: 14px; border: 0; border-radius: 8px;
+    background: var(--marigold); color: var(--plum); font: 700 1.15rem Lexend, system-ui, sans-serif; cursor: pointer;
+  }
+  button:hover { background: #ffd57e; }
+  button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .msg { margin: 12px 0 0; color: var(--marigold); font-weight: 600; line-height: 1.4; }
+  .msg:empty { display: none; }
+  p { line-height: 1.5; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>A&amp;R Escapades</h1>
+  <form id="lock">
+    <label for="phrase">Passphrase</label>
+    <input id="phrase" type="password" autocomplete="current-password" autocapitalize="none" required>
+    <button id="open">Open</button>
+    <p class="msg" id="msg" role="alert"></p>
+  </form>
+  <ul id="links" hidden></ul>
+</main>
+<script>
+  const LOCKED = "opL4odL1EEJYhcep1042og==.Qskbv9R2XAbZins5.aPR0yS7w/HJpmE2Y9rvb6/2IVO4kAt6EZGZWSjGGOfzHRrDbkNMT7p8cW6hvC14Gv6o+vqVltI2Xz0fzKCLcV3z4qXflhPCNE6mjEj20BfYNIRopiIjN6pI19U9UoiqbI3KKgh7188lNDKiHAMmIe2oSdm1w4as1rGq1m3y/nwDDsHYH0Vgr6C3JhJSba0TTKMpjDD7JP+lqMaE+anqLfopRBVVIo5GtqGOCOUvxQSsYQeOpCv2RgdvIarR7sXlM30Mk6Kt+ALUO+o81uPKeVJ3uvti8It9GoPrEWebP4mKmr3I184qZDMJ4hGjTImsPbiQPJHZUb/D/NdetFbVNrunVENrZCNmffjXMW9oNLG3mIzC/KWLdRIudE6g+4YiE0Ghw0nGZ10oYGV1Ub4RnqjMnIfmmYSnvHOTEjA6tuMoVFXaT3kH6GkrM/uAKmKwx/Y8AR1eeFfyceNnVamkW7yX/6aJf4ynhLlwpc+NDoivsANwzL3HW9cq6mmDqyLkm3v6TxUHIounDo4gPMP9v5Jh8JUbjlsz+SnhqyMBU31ZbZjXkv17lk2f+6o9Ix7Y2b85RkHnH0YEu3GSa0THoSFTu1kHadIV7Qi0RCGqRdHyMVQ+Io3Hx0ndYYBr96PwkXnBEsCS9lNaKGy6IbS4xa190FT1e9+j1XJEEg1TZebthNXDcXRYKKvQ1wX3/y4NBSAVQyRkVQcreT6LTkCrNSWLQFgZJL3OzVDRE0ymQhJwQHuJNUd1Fq/PJdZYBQPcgQXCDRhPzmC68TigHgHLR4f2Oeq/ptNNAvpCLPQKV+YNWA0jT7Ajjia4Bxv/C/G8JjQt4Wvt6cRm5IY94la4CBPNm6VsZgFduq3pEbCZkmcoHbs7o+K2eByYhNSS+XmZ3goq1/9MPEMFn6BqRI4TFCvDlKJf/8sGIeFQ7QKqKGVjB";
+  const ROUNDS = 600000;
+  const toText = bytes => btoa(String.fromCharCode(...new Uint8Array(bytes)));
+  const toBytes = text => Uint8Array.from(atob(text), c => c.charCodeAt(0));
+  async function makeKey(phrase, salt) {
+    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(phrase.normalize("NFC").trim()), "PBKDF2", false, ["deriveBits"]);
+    return crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt, iterations: ROUNDS }, base, 256);
+  }
+  const aes = (bits, use) => crypto.subtle.importKey("raw", bits, "AES-GCM", false, [use]);
+
+  const $ = id => document.getElementById(id);
+  const [salt, iv, data] = LOCKED.split(".").map(toBytes);
+  const SAVED = "ar-key-" + LOCKED.slice(0, 12);   // a new passphrase makes old saved keys useless
+
+  async function open(bits) {
+    const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, await aes(bits, "decrypt"), data);
+    $("links").innerHTML = new TextDecoder().decode(plain);
+    $("lock").hidden = true;
+    $("links").hidden = false;
+  }
+  $("lock").addEventListener("submit", async event => {
+    event.preventDefault();
+    $("open").disabled = true;
+    $("open").textContent = "Opening…";
+    $("msg").textContent = "";
+    try {
+      const bits = await makeKey($("phrase").value, salt);
+      await open(bits);
+      try { localStorage.setItem(SAVED, toText(bits)); } catch {}
+      $("links").querySelector("a").focus();
+    } catch {
+      $("msg").textContent = "That passphrase doesn't match. Check capitals and spaces, then try again.";
+      $("phrase").select();
+    }
+    $("open").disabled = false;
+    $("open").textContent = "Open";
+  });
+  (async () => {
+    try { const saved = localStorage.getItem(SAVED); if (saved) await open(toBytes(saved)); } catch {}
+  })();
+</script>
+</body>
+</html>
