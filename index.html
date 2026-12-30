@@ -60,6 +60,7 @@
   button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
   .msg { margin: 12px 0 0; color: var(--marigold); font-weight: 600; line-height: 1.4; }
   .msg:empty { display: none; }
+  .hint { margin: 10px 0 0; color: var(--blush); }
   p { line-height: 1.5; }
   [hidden] { display: none !important; }
 </style>
@@ -69,7 +70,8 @@
   <h1>👀 For certain eyes only</h1>
   <form id="lock">
     <label for="phrase">Passphrase</label>
-    <input id="phrase" type="password" autocomplete="current-password" autocapitalize="none" required>
+    <input id="phrase" type="password" autocomplete="current-password" autocapitalize="none" aria-describedby="hint" required>
+    <p class="hint" id="hint">Hint: Sir and [BLANK]</p>
     <button id="open">Open</button>
     <p class="msg" id="msg" role="alert"></p>
   </form>
