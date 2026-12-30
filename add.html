@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f6d9e6">
+<title>A&amp;R Escapades</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👀</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap">
+<style>
+  :root {
+    --blush: #f6d9e6;
+    --plum: #5b1e49;
+    --ink: #392a39;
+    --marigold: #ffc857;
+    --notch: 14px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 24px 18px;
+    background: var(--blush);
+    color: var(--plum);
+    font-family: Lexend, system-ui, sans-serif;
+    line-height: 1.45;
+    overflow-x: hidden;
+  }
+  main { width: 100%; max-width: 820px; }
+  h1 {
+    margin: 0 0 28px;
+    max-width: 11em;
+    font-size: clamp(2.3rem, 9vw, 4.4rem);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+  }
+
+  .ticket { display: flex; flex-direction: column; }
+  .stub, .body { border-radius: 18px; }
+
+  .body {
+    padding: 28px 24px 30px;
+    background: var(--plum);
+    color: #fff;
+    --m: radial-gradient(circle at 0 100%, #0000 var(--notch), #000 calc(var(--notch) + .5px)) left / 51% 100% no-repeat,
+         radial-gradient(circle at 100% 100%, #0000 var(--notch), #000 calc(var(--notch) + .5px)) right / 51% 100% no-repeat;
+    -webkit-mask: var(--m);
+    mask: var(--m);
+  }
+  .stub {
+    width: 100%;
+    min-height: 84px;
+    padding: 18px 24px;
+    border: 0;
+    border-top: 3px dashed var(--plum);
+    background: var(--marigold);
+    color: var(--plum);
+    font: 700 1.35rem/1.2 Lexend, system-ui, sans-serif;
+    cursor: pointer;
+    transform-origin: 0 0;
+    --m: radial-gradient(circle at 0 0, #0000 var(--notch), #000 calc(var(--notch) + .5px)) left / 51% 100% no-repeat,
+         radial-gradient(circle at 100% 0, #0000 var(--notch), #000 calc(var(--notch) + .5px)) right / 51% 100% no-repeat;
+    -webkit-mask: var(--m);
+    mask: var(--m);
+  }
+  .stub:hover { background: #ffd57e; }
+  .stub:disabled { cursor: default; }
+  .stub:focus-visible { outline: 3px solid var(--plum); outline-offset: -12px; }
+
+  label { display: block; margin-bottom: 10px; font-size: 1.05rem; font-weight: 600; }
+  input[type=text] {
+    width: 100%;
+    height: 56px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--ink);
+    font: 400 1.05rem Lexend, system-ui, sans-serif;
+  }
+  input::placeholder { color: #795c74; }
+  input:focus-visible { outline: 3px solid var(--marigold); outline-offset: 3px; }
+  .hint { margin: 12px 0 0; min-height: 2.9em; font-size: .95rem; color: var(--blush); }
+  .hint.error { color: var(--marigold); font-weight: 600; }
+  .trap { position: absolute; left: -9999px; }
+
+  .done h2 { margin: 0 0 6px; font-size: 1.7rem; line-height: 1.15; letter-spacing: -0.02em; }
+  .done h2:focus { outline: none; }
+  .done p { margin: 0 0 20px; color: var(--blush); overflow-wrap: anywhere; }
+  .again {
+    min-height: 48px;
+    padding: 0 20px;
+    border: 2px solid var(--blush);
+    border-radius: 8px;
+    background: none;
+    color: #fff;
+    font: 600 1rem Lexend, system-ui, sans-serif;
+    cursor: pointer;
+  }
+  .again:hover { background: #ffffff1f; }
+  .again:focus-visible { outline: 3px solid var(--marigold); outline-offset: 3px; }
+  [hidden] { display: none !important; }
+
+  .torn .stub { visibility: hidden; animation: tear .7s cubic-bezier(.5, 0, .8, .5); }
+  @keyframes tear {
+    0% { visibility: visible; transform: none; }
+    30% { visibility: visible; transform: rotate(5deg); }
+    100% { visibility: visible; transform: translateY(70vh) rotate(24deg); opacity: 0; }
+  }
+
+  @media (min-width: 700px) {
+    .ticket { flex-direction: row; }
+    .body {
+      flex: 1;
+      min-width: 0;
+      padding: 36px 36px 32px;
+      --m: radial-gradient(circle at 100% 0, #0000 var(--notch), #000 calc(var(--notch) + .5px)) top / 100% 51% no-repeat,
+           radial-gradient(circle at 100% 100%, #0000 var(--notch), #000 calc(var(--notch) + .5px)) bottom / 100% 51% no-repeat;
+    }
+    .stub {
+      width: 200px;
+      border-top: 0;
+      border-left: 3px dashed var(--plum);
+      --m: radial-gradient(circle at 0 0, #0000 var(--notch), #000 calc(var(--notch) + .5px)) top / 100% 51% no-repeat,
+           radial-gradient(circle at 0 100%, #0000 var(--notch), #000 calc(var(--notch) + .5px)) bottom / 100% 51% no-repeat;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) { .torn .stub { animation: none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Found something we should do?</h1>
+
+  <form class="ticket" id="form" novalidate>
+    <div class="body">
+      <div id="entry">
+        <label for="link">Link to the event</label>
+        <input id="link" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="2000" placeholder="Paste it here" aria-describedby="hint">
+        <div class="trap" aria-hidden="true"><input id="website" type="text" tabindex="-1" autocomplete="off" aria-label="Leave empty"></div>
+        <p class="hint" id="hint" role="status"></p>
+      </div>
+      <div class="done" id="done" hidden>
+        <h2 id="doneTitle" tabindex="-1"></h2>
+        <p id="doneText"></p>
+        <button class="again" id="again" type="button">Add another</button>
+      </div>
+    </div>
+    <button class="stub" id="send" type="submit">Add event</button>
+  </form>
+</main>
+
+<script>
+  // The web app address from Apps Script. It ends in /exec
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwHtRuG6FwDyd8fx3yv1R5qZ_eg4S0dW1aD3ZLGvX3Dys23H57joGwuOqR2oxIBehwq/exec";
+
+  const HINT = "The event's own page works best. Dates and times get filled in from there.";
+  const $ = id => document.getElementById(id);
+  const form = $("form"), link = $("link"), hint = $("hint"), send = $("send");
+
+  function say(text, isError) {
+    hint.textContent = text;
+    hint.classList.toggle("error", !!isError);
+    link.setAttribute("aria-invalid", isError ? "true" : "false");
+  }
+
+  function cleanLink(raw) {
+    let text = raw.trim();
+    const found = text.match(/https?:\/\/\S+/i);   // copes with "Look at this! https://..."
+    if (found) text = found[0];
+    else if (!/^[a-z][a-z0-9+.-]*:/i.test(text)) text = "https://" + text;
+    let url;
+    try { url = new URL(text); } catch { return null; }
+    if (!/^https?:$/.test(url.protocol) || !/\.[a-z0-9-]{2,}$/i.test(url.hostname) || /\s/.test(text)) return null;
+    for (const key of [...url.searchParams.keys()])
+      if (/^(utm_.*|fbclid|gclid|igsh|igshid|mc_cid|mc_eid)$/i.test(key)) url.searchParams.delete(key);
+    return url;
+  }
+
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (send.disabled) return;
+    const url = cleanLink(link.value);
+    if (!url) {
+      say(link.value.trim() ? "That isn't a web link. Copy the address from the event's page and paste it here." : "Paste a link first.", true);
+      link.focus();
+      return;
+    }
+    if (!SCRIPT_URL) { say("This page isn't connected to the sheet yet.", true); return; }
+
+    send.disabled = true;
+    send.textContent = "Adding…";
+    say(HINT);
+    const abort = new AbortController();
+    const timer = setTimeout(() => abort.abort(), 30000);
+    try {
+      // Sent as plain text on purpose: Apps Script can't answer the check browsers make before sending JSON.
+      const response = await fetch(SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ url: url.href, website: $("website").value }),
+        signal: abort.signal
+      });
+      const result = await response.json();
+      if (result.ok) finish(result.duplicate);
+      else say(result.reason === "full" ? "The list is full right now. Try again tomorrow." : "The sheet didn't accept that link. Check it and try again.", true);
+    } catch {
+      say("The link may not have been saved. Check your connection and try again.", true);
+    } finally {
+      clearTimeout(timer);
+      send.disabled = false;
+      send.textContent = "Add event";
+    }
+  });
+
+  function finish(duplicate) {
+    $("doneTitle").textContent = duplicate ? "Great minds 👀" : "Got it 👀";
+    $("doneText").textContent = duplicate ? "This one's already on the list." : "It'll be on the sheet & in the calendar soon 😘";
+    $("entry").hidden = true;
+    $("done").hidden = false;
+    form.classList.add("torn");
+    $("doneTitle").focus();
+  }
+
+  $("again").addEventListener("click", () => {
+    form.classList.remove("torn");
+    $("done").hidden = true;
+    $("entry").hidden = false;
+    link.value = "";
+    say(HINT);
+    link.focus();
+  });
+
+  say(HINT);
+</script>
+</body>
+</html>
